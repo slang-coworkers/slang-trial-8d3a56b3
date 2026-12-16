@@ -339,6 +339,8 @@ If this fails, the default OptiX SDK install locations are searched. On Windows 
 
 If OptiX headers cannot be found, compilation will fail.
 
+The `GeometryIndex()` intrinsic is supported on CUDA/OptiX through `optixGetSbtGASIndex()`. The OptiX SBT GAS index matches the zero-based geometry (build input) index within the current instance only while each build input contributes exactly one SBT record and no per-primitive SBT index offsets are in use. Applications that reserve multiple SBT records per build input, or that set the per-primitive `sbtIndexOffsetBuffer`, must maintain the SBT-index-to-geometry mapping themselves and should not rely on `GeometryIndex()` on CUDA.
+
 Limitations
 ===========
 
